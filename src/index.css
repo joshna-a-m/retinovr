@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+html {
+  font-size: 118%;
+}
+
+@media (max-width: 640px) {
+  html {
+    font-size: 108%;
+  }
+}
+
+/* Stops wide decorative shapes from causing sideways scrolling on phones. */
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Lets Tailwind classes such as bg-background use the colours in retino-vr.css. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-secondary: var(--secondary);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+}
