@@ -21,7 +21,7 @@ import {
   Linkedin,
   Play,
 } from "lucide-react";
-import heroVr from "@/assets/product-hero.png";
+import heroVr from "@/assets/retinoscope-and-headset.jpg";
 import productHero1 from "@/assets/product-hero1.png";
 import worldMap from "@/assets/world-map.jpg";
 import impactBg from "@/assets/impact-bg.jpg";
@@ -267,21 +267,20 @@ function Hero({ onNavigateProduct }: { onNavigateProduct: (section: "product" | 
             transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.25 }}
             className="relative w-full flex items-center justify-center"
           >
-            <div className="float-slow relative w-full aspect-[16/10] rounded-3xl overflow-hidden glass-strong ring-1 ring-border/40 shadow-[0_0_80px_-20px_var(--tint-soft)] flex items-center justify-center p-6 md:p-8" style={{ border: '1px solid var(--line-strong)' }}>
+            <div className="float-slow relative w-full rounded-3xl overflow-hidden glass-strong ring-1 ring-border/40 shadow-[0_0_80px_-20px_var(--tint-soft)] p-3 md:p-4" style={{ border: '1px solid var(--line-strong)' }}>
               <img
                 src={heroVr}
-                alt="VR Retinoscopy headset render"
-                className="w-full h-full object-contain brightness-110 drop-shadow-[0_15px_30px_var(--tint-soft)]"
+                alt="Black retinoscope handset standing beside a white VR headset on a table"
+                className="block w-full aspect-[5/4] object-cover object-bottom"
                 style={{ border: '1px solid var(--line)', borderRadius: '1rem' }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent pointer-events-none" />
             </div>
           </motion.div>
         </motion.div>
       </div>
 
       {/* scroll cue */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-[10px] tracking-[0.4em] uppercase text-muted-foreground flex flex-col items-center gap-3">
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-[10px] tracking-[0.4em] uppercase text-muted-foreground hidden sm:flex flex-col items-center gap-3">
         Scroll
         <div className="h-10 w-px bg-gradient-to-b from-[var(--cyan-glow)] to-transparent" />
       </div>
