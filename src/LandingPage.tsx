@@ -22,7 +22,7 @@ import {
   Play,
 } from "lucide-react";
 import heroVr from "@/assets/retinoscope-and-headset.jpg";
-import productHero1 from "@/assets/product-hero1.png";
+import productPhoto from "@/assets/retinovr-close-up.jpg";
 import worldMap from "@/assets/world-map.jpg";
 import impactBg from "@/assets/impact-bg.jpg";
 import brathikanPhoto from "@/assets/brathikan.jpeg";
@@ -474,38 +474,44 @@ function Comparison() {
 /*  Product                                                         */
 /* ============================================================== */
 
+// Name tags on the Product photo. Positions here and below are percentages of the photo.
+const PHOTO_TAGS = [
+  { top: "9%", left: "28%", label: "Retinoscope" },
+  { top: "37%", left: "60%", label: "VR headset" },
+];
+
 const PRACTICE_CALLOUTS = [
   {
-    top: "18%",
-    left: "55%",
+    top: "67%",
+    left: "44%",
     icon: Headset,
     label: "Guided Learning",
     text: "Guided learning experience for skill development.",
   },
   {
-    top: "42%",
-    left: "20%",
+    top: "12%",
+    left: "10%",
     icon: Eye,
     label: "Refractive Cases",
     text: "Multiple refractive conditions and difficulty levels.",
   },
   {
-    top: "65%",
-    left: "70%",
+    top: "69%",
+    left: "18.5%",
     icon: Microscope,
     label: "Unlimited Practice",
     text: "Unlimited repeat practice to master techniques.",
   },
   {
-    top: "82%",
-    left: "30%",
+    top: "79.5%",
+    left: "60.5%",
     icon: Activity,
     label: "Real-Time Feedback",
     text: "Real-time feedback and assistance during practice.",
   },
   {
-    top: "30%",
-    left: "82%",
+    top: "53.5%",
+    left: "62.5%",
     icon: LineChart,
     label: "Build Confidence",
     text: "Build confidence before clinical patient exposure.",
@@ -514,36 +520,36 @@ const PRACTICE_CALLOUTS = [
 
 const ASSESSMENT_CALLOUTS = [
   {
-    top: "18%",
-    left: "55%",
+    top: "67%",
+    left: "44%",
     icon: Headset,
     label: "Independent Exam",
     text: "Independent examination environment without guidance.",
   },
   {
-    top: "42%",
-    left: "20%",
+    top: "12%",
+    left: "10%",
     icon: Eye,
     label: "No Guidance",
     text: "No real-time guidance to test true competency.",
   },
   {
-    top: "65%",
-    left: "70%",
+    top: "69%",
+    left: "18.5%",
     icon: Microscope,
     label: "Objective Evaluation",
     text: "Objective performance evaluation based on technique.",
   },
   {
-    top: "82%",
-    left: "30%",
+    top: "79.5%",
+    left: "60.5%",
     icon: Activity,
     label: "Automated Scoring",
     text: "Automated scoring and analytics reports.",
   },
   {
-    top: "30%",
-    left: "82%",
+    top: "53.5%",
+    left: "62.5%",
     icon: LineChart,
     label: "Detailed Feedback",
     text: "Detailed feedback for students and instructors.",
@@ -656,49 +662,58 @@ function Product() {
         </div>
 
         <Reveal delay={0.2} className="lg:col-span-7">
-          <div className="relative aspect-[4/3] rounded-3xl overflow-hidden glass-strong flex items-center justify-center" style={{ border: '1px solid var(--line)' }}>
-            <div className="relative w-[70%] h-[70%] rounded-2xl overflow-hidden" style={{ border: '1px solid var(--line-strong)' }}>
+          <div className="rounded-3xl glass-strong p-3 md:p-4" style={{ border: '1px solid var(--line)' }}>
+            <div className="relative rounded-2xl overflow-hidden" style={{ border: '1px solid var(--line)' }}>
               <img
-                src={productHero1}
-                alt="VR simulator product"
-                className="absolute inset-0 w-full h-full object-cover"
+                src={productPhoto}
+                alt="Close-up of the RetinoVR retinoscope handset and VR headset on a table"
+                className="block w-full aspect-[705/655] object-cover"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-tr from-background/50 to-transparent" />
+              {PHOTO_TAGS.map((t) => (
+                <span
+                  key={t.label}
+                  className="absolute rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-foreground shadow-sm pointer-events-none"
+                  style={{ top: t.top, left: t.left }}
+                >
+                  {t.label}
+                </span>
+              ))}
               {currentCallouts.map((c, i) => (
                 <button
                   key={i}
+                  aria-label={c.label}
                   onClick={() => setActive(i)}
                   onMouseEnter={() => setActive(i)}
-                  className="absolute"
+                  className="absolute -translate-x-1/2 -translate-y-1/2 p-2 cursor-pointer"
                   style={{ top: c.top, left: c.left }}
                 >
                   <div className="relative">
                     {active === i && <div className="ring-pulse" />}
                     <div
-                      className={`relative size-3 rounded-full transition-all ${active === i ? "bg-[var(--cyan-glow)] glow-cyan scale-150" : "bg-foreground/40"}`}
+                      className={`relative size-3 rounded-full ring-2 transition-all ${active === i ? "bg-[var(--cyan-glow)] ring-white glow-cyan scale-150" : "bg-white ring-[var(--cyan-glow)]"}`}
                     />
                   </div>
                 </button>
               ))}
-              <motion.div
-                key={`${activeMode}-${active}`}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="absolute bottom-6 left-6 right-6 glass rounded-2xl p-5"
-              >
-                <div className="text-[10px] uppercase tracking-widest text-[var(--cyan-glow)]">
-                  {activeMode === "practice" ? "Practice Highlight" : "Assessment Highlight"}{" "}
-                  {String(active + 1).padStart(2, "0")}
-                </div>
-                <div className="font-display text-2xl text-foreground mt-1">
-                  {currentCallouts[active].label}
-                </div>
-                <div className="text-sm text-muted-foreground mt-1">
-                  {currentCallouts[active].text}
-                </div>
-              </motion.div>
             </div>
+            <motion.div
+              key={`${activeMode}-${active}`}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="px-3 pt-5 pb-3"
+            >
+              <div className="text-[10px] uppercase tracking-widest text-[var(--cyan-glow)]">
+                {activeMode === "practice" ? "Practice Highlight" : "Assessment Highlight"}{" "}
+                {String(active + 1).padStart(2, "0")}
+              </div>
+              <div className="font-display text-2xl text-foreground mt-1">
+                {currentCallouts[active].label}
+              </div>
+              <div className="text-sm text-muted-foreground mt-1 min-h-[2lh] sm:min-h-0">
+                {currentCallouts[active].text}
+              </div>
+            </motion.div>
           </div>
 
           {/* CTA — See How It Works */}
